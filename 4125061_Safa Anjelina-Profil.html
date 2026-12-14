@@ -74,51 +74,38 @@
         </section>
 
         <section id="buku-tamu">
-            <h2>Buku Tamu/Kirim Pesan</h2>
+    <h2>Buku Tamu/Kirim Pesan</h2>
 
-            <form action="#" method="post">
+    <form id="contactForm" novalidate>
 
-                <p>
-                    <label for="cari">Cari Topik / Pesan Sebelumnya:</label><br>
-                    <input type="search" id="cari" name="cari"
-                    placeholder="Ketik kata kunci...">
-                </p>
+        <p>
+            <label for="nama">Nama Lengkap:</label><br>
+            <input type="text" id="nama" name="nama"
+            placeholder="Masukkan nama kamu">
+            <small id="errorNama"></small>
+        </p>
 
-                <p>
-                    <label for="nama">Nama Lengkap:</label><br>
-                    <input type="text" id="nama" name="nama"
-                    placeholder="Masukkan nama kamu" required>
-                </p>
+        <p>
+            <label for="email">Email:</label><br>
+            <input type="text" id="email" name="email"
+            placeholder="contoh@email.com">
+            <small id="errorEmail"></small>
+        </p>
 
-                <p>
-                    <label for="email">Email:</label><br>
-                    <input type="email" id="email" name="email"
-                    placeholder="contoh@email.com" required>
-                </p>
+        <p>
+            <label for="pesan">Pesan:</label><br>
+            <textarea id="pesan" name="pesan" rows="5" cols="40"
+            placeholder="Tuliskan pesan kamu di sini..."></textarea>
+            <small id="errorPesan"></small>
+        </p>
 
-                <p>
-                    <label for="keperluan">Keperluan:</label><br>
-                    <select id="keperluan" name="keperluan">
-                        <option value="silaturahmi">Silaturahmi / Menyapa</option>
-                        <option value="pertanyaan">Pertanyaan Seputar Tempat Kerja / Kuliah</option>
-                        <option value="kerjasama">Ajakan Kerjasama</option>
-                        <option value="lainnya">Lainnya</option>
-                    </select>
-                </p>
+        <p>
+            <button type="submit">Kirim Pesan</button>
+            <button type="reset">Batal</button>
+        </p>
 
-                <p>
-                    <label for="pesan">Pesan:</label><br>
-                    <textarea id="pesan" name="pesan" rows="5" cols="40"
-                    placeholder="Tuliskan pesan kamu di sini..." required></textarea>
-                </p>
-
-                <p>
-                    <button type="submit">Kirim Pesan</button>
-                    <button type="reset">Batal</button>
-                </p>
-
-            </form>
-        </section>
+    </form>
+</section>
 
     </main>
 
@@ -141,6 +128,7 @@
     </footer>
 
 </div>
+<script src="script.js"></script>
 
 </body>
 </html>
