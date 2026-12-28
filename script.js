@@ -1,79 +1,55 @@
-// Mengambil elemen form
-const form = document.getElementById("contactForm");
 
-// Mengambil input Nama, Email, dan Pesan
-const nama = document.getElementById("nama");
-const email = document.getElementById("email");
-const pesan = document.getElementById("pesan");
+const taskInput = document.getElementById("taskInput");
+const addButton = document.getElementById("addButton");
+const taskList = document.getElementById("taskList");
 
-// Mengambil tempat pesan error
-const errorNama = document.getElementById("errorNama");
-const errorEmail = document.getElementById("errorEmail");
-const errorPesan = document.getElementById("errorPesan");
+// Fungsi menambahkan tugas
+function tambahTugas() {
+    const teksTugas = taskInput.value.trim();
 
-// Event saat form dikirim
-form.addEventListener("submit", function(event) {
-
-    // Mencegah halaman dimuat ulang
-    event.preventDefault();
-
-    // Menghapus pesan error sebelumnya
-    errorNama.textContent = "";
-    errorEmail.textContent = "";
-    errorPesan.textContent = "";
-
-    let valid = true;
-
-    // Validasi Nama
-    if (nama.value.trim() === "") {
-        errorNama.textContent = "Nama tidak boleh kosong!";
-        valid = false;
+    // Mengecek input kosong
+    if (teksTugas === "") {
+        alert("Tugas tidak boleh kosong!");
+        return;
     }
 
-    // Validasi Email
-    if (email.value.trim() === "") {
-        errorEmail.textContent = "Email tidak boleh kosong!";
-        valid = false;
-    } else if (!email.value.includes("@")) {
-        errorEmail.textContent = "Email harus mengandung karakter @!";
-        valid = false;
-    }
+    // Membuat elemen tugas
+    const li = document.createElement("li");
 
-    // Validasi Pesan
-    if (pesan.value.trim() === "") {
-        errorPesan.textContent = "Pesan tidak boleh kosong!";
-        valid = false;
-    } else if (pesan.value.trim().length < 10) {
-        errorPesan.textContent = "Pesan minimal 10 karakter!";
-        valid = false;
-    }
+    const span = document.createElement("span");
+    span.textContent = teksTugas;
+    span.classList.add("task-text");
 
-    // Jika semua data valid
-    if (valid) {
-        alert("Pesan berhasil dikirim!");
+    // Menandai tugas selesai
+    span.addEventListener("click", function() {
+        li.classList.toggle("selesai");
+    });
 
-        form.reset();
+    // Membuat tombol hapus
+    const hapusButton = document.createElement("button");
+    hapusButton.textContent = "Hapus";
+    hapusButton.classList.add("delete-button");
 
-        errorNama.textContent = "";
-        errorEmail.textContent = "";
-        errorPesan.textContent = "";
-    }
-});
+    hapusButton.addEventListener("click", function() {
+        li.remove();
+    });
 
-// Event tambahan saat pengguna mengubah Nama
-nama.addEventListener("change", function() {
-    if (nama.value.trim() !== "") {
-        errorNama.textContent = "";
-    }
-});
+    // Memasukkan elemen ke dalam daftar
+    li.appendChild(span);
+    li.appendChild(hapusButton);
+    taskList.appendChild(li);
 
-// Event tambahan saat pengguna mengubah Email
-email.addEventListener("change", function() {
-    if (email.value.trim() === "") {
-        errorEmail.textContent = "Email tidak boleh kosong!";
-    } else if (!email.value.includes("@")) {
-        errorEmail.textContent = "Email harus mengandung karakter @!";
-    } else {
-        errorEmail.textContent = "";
+    // Mengosongkan input
+    taskInput.value = "";
+    taskInput.focus();
+}
+
+// Tombol tambah tugas
+addButton.addEventListener("click", tambahTugas);
+
+// Menambahkan tugas dengan tombol Enter
+taskInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        tambahTugas();
     }
 });
